@@ -17,16 +17,18 @@ const work = [
   ['SAP', 'Internal tools', 'Internship'],
 ];
 
-// Reuse one six-curve fan twelve times. No animation loop or canvas.
+// Reuse one six-curve fan twelve times. This static version is visible before interaction.
 function mark() {
   const turn = (id, count, degrees) => Array.from({ length: count }, (_, i) =>
     h('use', { href: '#' + id, transform: 'rotate(' + degrees * i + ')' }));
-  return h('svg', { viewBox: '-110 -110 220 220', fill: 'none', stroke: 'currentColor',
-    'stroke-width': '1', 'aria-hidden': 'true', class: 'mark' },
+  return h('button', { class: 'mark', type: 'button', disabled: '',
+    title: 'Tap to change · Drag to reshape', 'aria-label': 'Ring. Change pattern. Drag to reshape, Escape to reset.' },
+    h('svg', { viewBox: '-110 -110 220 220', fill: 'none', stroke: 'currentColor',
+    'stroke-width': '1', 'aria-hidden': 'true' },
     h('defs', {},
       h('ellipse', { id: 'ring', cx: '63', cy: '0', rx: '39', ry: '20', transform: 'rotate(38 63 0)' }),
       h('g', { id: 'fan' }, turn('ring', 6, 5))),
-    turn('fan', 12, 30));
+    turn('fan', 12, 30)));
 }
 
 function link(href, label) {

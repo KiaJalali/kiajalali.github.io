@@ -54,3 +54,12 @@ button span:first-child { margin-right: 7px; font-size: 16px; }
   strong { font-size: 16px; }
   small { font-size: 12px; }
 }
+.mark { padding: 0; margin: 0; border-radius: 50%; touch-action: pan-y; user-select: none; }
+.mark svg { display: block; width: 100%; pointer-events: none; }
+.mark:enabled { cursor: grab; }
+.mark:active { cursor: grabbing; }
+.mark:disabled { cursor: default; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mark svg { transition: transform .36s ease; }
+  .mark:hover svg { transform: rotate(12deg) scale(1.045); }
+}
