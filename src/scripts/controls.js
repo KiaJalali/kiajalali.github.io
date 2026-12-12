@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const button = document.querySelector('.mark');
   let module, start, last, moved;
   function load() {
-    return module ??= import('/pattern.js').then(m => m.setup(button)).catch(() => {
+    return module ??= import('/pattern.js?v=fold').then(m => m.setup(button)).catch(() => {
       module = null;
       button.title = 'Could not load patterns. Tap to retry.';
       return null;

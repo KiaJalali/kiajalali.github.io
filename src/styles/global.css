@@ -44,7 +44,7 @@ button span:first-child { margin-right: 7px; font-size: 16px; }
 @media(max-width: 580px) {
   body { margin-top: 48px; padding: 0 21px; }
   h1 { font-size: clamp(44px,13vw,62px); }
-  .mark { width: min(24%, 94px); top: -13px; }
+  .mark { width: min(27%, 96px); top: -13px; }
   header p { max-width: none; margin: 32px 0 16px; font-size: 15px; }
   nav { gap: 12px 4vw; font-size: 14px; }
   section { margin-top: 38px; }

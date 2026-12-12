@@ -1,3 +1,4 @@
+import curve from '../.build/curve.cjs';
 import Vdom from '../vendor/virtualdom.cjs';
 
 function h(tag, attributes, ...children) {
@@ -17,18 +18,18 @@ const work = [
   ['SAP', 'Internal tools', 'Internship'],
 ];
 
-// Reuse one six-curve fan twelve times. This static version is visible before interaction.
+// Render the first frame from the same geometry used for dragging.
 function mark() {
-  const turn = (id, count, degrees) => Array.from({ length: count }, (_, i) =>
-    h('use', { href: '#' + id, transform: 'rotate(' + degrees * i + ')' }));
+  const lines = Array.from({ length: curve.count }, (_, i) => {
+    const [x, y, , , angle] = curve.ellipse(0, 0, i);
+    return h('use', { href: '#line', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)})` });
+  });
+  const [, , rx, ry] = curve.ellipse(0, 0, 0);
   return h('button', { class: 'mark', type: 'button', disabled: '',
-    title: 'Tap to change · Drag to reshape', 'aria-label': 'Ring. Change pattern. Drag to reshape, Escape to reset.' },
+    title: 'Tap to change · Drag to reshape', 'aria-label': 'Fold. Change pattern. Drag to reshape, Escape to reset.' },
     h('svg', { viewBox: '-110 -110 220 220', fill: 'none', stroke: 'currentColor',
-    'stroke-width': '1', 'aria-hidden': 'true' },
-    h('defs', {},
-      h('ellipse', { id: 'ring', cx: '63', cy: '0', rx: '39', ry: '20', transform: 'rotate(38 63 0)' }),
-      h('g', { id: 'fan' }, turn('ring', 6, 5))),
-    turn('fan', 12, 30)));
+      'stroke-width': '1', 'aria-hidden': 'true' },
+      h('defs', {}, h('ellipse', { id: 'line', rx, ry })), lines));
 }
 
 function link(href, label) {
@@ -85,7 +86,7 @@ export function view({ path, title, description, content }, css, script) {
       h('meta', { charset: 'utf-8' }),
       h('meta', { name: 'viewport', content: 'width=device-width,initial-scale=1' }),
       h('title', {}, title), h('meta', { name: 'description', content: description }),
-      h('link', { rel: 'canonical', href: url }), h('link', { rel: 'icon', href: '/favicon.svg' }),
+      h('link', { rel: 'canonical', href: url }), h('link', { rel: 'icon', href: '/favicon.svg?v=fold' }),
       Object.entries({ title, description, url, type: 'website', site_name: person.name })
         .map(([key, value]) => h('meta', { property: 'og:' + key, content: value })),
       h('meta', { name: 'twitter:card', content: 'summary' }),

@@ -1,11 +1,11 @@
-import { ellipse } from '../.build/curve.cjs';
+import { ellipse, count } from '../.build/curve.cjs';
 
 export function setup(button) {
   const svg = button.querySelector('svg');
-  const names = ['Ring', 'Bloom', 'Trefoil', 'Orbit', 'Iris'];
+  const names = ['Fold', 'Bloom', 'Trefoil', 'Orbit', 'Iris'];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, phase = 0, animation;
-  const nodes = Array.from({ length: 72 }, () => document.createElementNS(svg.namespaceURI, 'ellipse'));
+  const nodes = Array.from({ length: count }, () => document.createElementNS(svg.namespaceURI, 'ellipse'));
   const frame = () => nodes.map((_, i) => ellipse(index, phase, i));
   let current = frame();
 

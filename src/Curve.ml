@@ -20,7 +20,14 @@ let sample kind t phase =
   | 4 ->
     let u = 3. *. t +. phase in
     (18. *. c, 18. *. s, 81., 23. +. 12. *. sin u, a +. 21. *. cos u)
-  | _ -> (63. *. c, 63. *. s, 39., 20., a +. 38. +. 42. *. sin phase)
+  | _ ->
+    (* Sweep thin ellipses along a diagonal and twist their long axes. *)
+    let u = t /. pi -. 1. in
+    let bend = sin phase in
+    (55. *. u, -40. *. u +. 15. *. bend *. cos t,
+     52., 9., 45. +. (55. +. 42. *. bend) *. u +. 18. *. sin (2. *. phase))
 
+let count = 48
 let ellipse kind phase i =
-  sample kind (float_of_int i *. pi /. 36.) phase
+  let steps = if kind = 0 then count - 1 else count in
+  sample kind (float_of_int i *. 2. *. pi /. float_of_int steps) phase

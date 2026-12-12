@@ -18,6 +18,6 @@ vendor/virtualdom.cjs is an unmodified copy of [Jane Street’s bundled renderer
 
 ## Interactive mark
 
-Tap or press Enter to cycle through the five patterns. Drag horizontally to change their shape. Left and right select patterns and Escape resets the ring while focused. Reduced motion skips the transitions. The initial SVG also works without scripts.
+Tap or press Enter to cycle through the five patterns. Drag horizontally to change their shape. Left and right select patterns and Escape resets the fold while focused. Reduced motion skips the transitions. The initial SVG also works without scripts.
 
-The OCaml function ellipse returns one sample of a 72-ellipse curve. src/pattern.js draws those samples and interpolates between shapes. src/scripts/controls.js handles input and loads the compiled module.
+The OCaml function ellipse returns one sample of a 48-ellipse curve. src/pattern.js draws those samples and interpolates between shapes. src/scripts/controls.js handles input and loads the compiled module.

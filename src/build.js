@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { buildSync, transformSync } from 'esbuild';
 import { parseHTML } from 'linkedom';
 import Vdom from '../vendor/virtualdom.cjs';
-import { pages, view } from './view.js';
+
 
 function minify(file, loader) {
   return transformSync(readFileSync(file, 'utf8'), { loader, minify: true }).code.trim();
@@ -20,6 +20,7 @@ const compiler = process.platform === 'win32' ? '../node_modules/.bin/bsc.cmd' :
 writeFileSync('.build/curve.cjs', execFileSync(compiler, ['Curve.ml'], { cwd: '.build' }));
 buildSync({ entryPoints: ['src/pattern.js'], bundle: true, format: 'esm', minify: true, outfile: 'dist/pattern.js' });
 
+const { pages, view } = await import('./view.js');
 for (const page of pages) {
   const { document } = parseHTML('<!doctype html><html></html>');
   const html = Vdom.createElement(view(page, css, script), { document }).outerHTML;
