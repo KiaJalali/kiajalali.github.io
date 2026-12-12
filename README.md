@@ -1,6 +1,6 @@
 # kiajalali.com
 
-A compact, text-first personal site built with Astro. It defaults to dark mode, remembers manual theme choices, and uses native disclosures for work details. Core content and disclosures work without JavaScript. The site ships no client-side framework, analytics, or remote fonts.
+A compact personal site built with Astro. It defaults to light mode and remembers manual theme choices. The site ships no client-side framework, analytics, or remote fonts.
 
 ## Development
 
@@ -25,7 +25,7 @@ npm run deploy
 
 - `src/pages/index.astro`: introduction, work details, and email contact.
 - `src/pages/contact.astro`: resume request page at the existing `/contact/` URL.
-- `src/layouts/Layout.astro`: navigation, metadata, clipboard interaction, and footer.
+- `src/layouts/Layout.astro`: metadata, header graphic, and theme switch.
 - `src/styles/global.css`: responsive layout and themes.
 - `src/scripts/theme.js`: theme selection before first paint and persistence.
 - `public/`: domain configuration, sitemap, robots, and favicon.

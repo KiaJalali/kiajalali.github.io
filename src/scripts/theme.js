@@ -2,7 +2,7 @@
   const key = 'kia-theme';
   const root = document.documentElement;
   const valid = (value) => value === 'light' || value === 'dark';
-  let theme = 'dark';
+  let theme = 'light';
   try { const stored = localStorage.getItem(key); if (valid(stored)) theme = stored; } catch {}
 
   function apply() {
@@ -30,7 +30,7 @@
   }, { once: true });
   window.addEventListener('storage', (event) => {
     if (event.key === key || event.key === null) {
-      theme = valid(event.newValue) ? event.newValue : 'dark';
+      theme = valid(event.newValue) ? event.newValue : 'light';
       apply();
     }
   });
