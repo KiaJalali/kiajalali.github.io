@@ -1,37 +1,25 @@
 (() => {
-  const key = 'kia-theme';
   const root = document.documentElement;
-  const valid = (value) => value === 'light' || value === 'dark';
-  let theme = 'light';
-  try { const stored = localStorage.getItem(key); if (valid(stored)) theme = stored; } catch {}
-
-  function apply() {
-    root.dataset.theme = theme;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#121416' : '#fafaf8';
-    const button = document.querySelector('#theme-toggle');
-    if (button) {
-      button.hidden = false;
-      const next = theme === 'dark' ? 'light' : 'dark';
-      button.setAttribute('aria-label', 'Switch to ' + next + ' theme');
-      const label = button.querySelector('[data-theme-label]');
-      if (label) label.textContent = next === 'light' ? 'Light' : 'Dark';
-    }
+  const key = 'kia-theme';
+  function apply(value) {
+    const dark = value !== 'light';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    const button = document.getElementById('theme-toggle');
+    if (!button) return;
+    const next = dark ? 'Light' : 'Dark';
+    button.hidden = false;
+    button.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+    document.getElementById('label').textContent = next;
   }
-
-  apply();
+  try { apply(localStorage.getItem(key)); } catch { apply(null); }
   document.addEventListener('DOMContentLoaded', () => {
-    apply();
-    document.querySelector('#theme-toggle')?.addEventListener('click', () => {
-      theme = theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(key, theme); } catch {}
-      apply();
-    });
-  }, { once: true });
-  window.addEventListener('storage', (event) => {
-    if (event.key === key || event.key === null) {
-      theme = valid(event.newValue) ? event.newValue : 'light';
-      apply();
-    }
+    apply(root.dataset.theme);
+    document.getElementById('theme-toggle').onclick = () => {
+      apply(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      try { localStorage.setItem(key, root.dataset.theme); } catch {}
+    };
+  });
+  window.addEventListener('storage', e => {
+    if (e.key === key || e.key === null) apply(e.newValue);
   });
 })();
