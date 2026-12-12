@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import themeScript from '../scripts/theme.js?raw';
-const { title = 'Kia Jalali', description = 'Software engineer at Google. Interested in storage, distributed systems, and performance engineering.' } = Astro.props;
+const { title = 'Kia Jalali', description = 'Software engineer on YouTube at Google.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Kia Jalali', url: 'https://kiajalali.com', email: 'kia.jjalali@gmail.com', jobTitle: 'Software Engineer', worksFor: { '@type': 'Organization', name: 'Google' }, alumniOf: { '@type': 'EducationalOrganization', name: 'Simon Fraser University' }, sameAs: ['https://www.linkedin.com/in/kiajalali', 'https://github.com/KiaJalali'] };
 ---
